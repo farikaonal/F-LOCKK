@@ -1,0 +1,2 @@
+# F-LOCKK
+ŞİFRELEME
