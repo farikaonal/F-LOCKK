@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>F-lock | Güvenli Şifreleme</title>
+    <style>
+        body {
+            background-color: #0f1c2e;
+            font-family: 'Segoe UI', sans-serif;
+            color: #f5f5f5;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .kapsayici {
+            background: linear-gradient(to bottom right, #1c2d4a, #0f1c2e);
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        img {
+            width: 160px;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+            transition: 0.3s ease;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+
+        .sifrele {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .coz {
+            background-color: #8e44ad;
+            color: white;
+        }
+
+        .sonuc {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #e1e1e1;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .secim {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .secim label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: normal;
+            color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="kapsayici">
+        <!-- LOGO -->
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="F-lock Logo">
+
+        <h1>F-lock Kriptoloji Uygulaması</h1>
+        <p>Şifrelemek veya çözmek istediğiniz metni ya da sayıyı yazın.<br>Parola, işlemin anahtarıdır.</p>
+
+        <form method="POST">
+            <input type="text" name="veri" placeholder="Metin veya Sayı" required>
+            <br>
+            <input type="password" name="parola" placeholder="Parola" required>
+            <br>
+            <div class="secim">
+                <label>
+                    <input type="radio" name="secim" value="metin" checked> Metin
+                </label>
+                <label>
+                    <input type="radio" name="secim" value="sayi"> Sayı
+                </label>
+            </div>
+            <button class="sifrele" name="islem" value="sifrele">Şifrele</button>
+            <button class="coz" name="islem" value="coz">Çöz</button>
+        </form>
+
+        {% if sonuc %}
+        <div class="sonuc">
+            <strong>Sonuç:</strong> {{ sonuc }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
